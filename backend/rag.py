@@ -22,18 +22,19 @@ Use ONLY the provided source excerpts.
 
 Instructions:
 1. Answer directly and specifically.
-2. Do NOT write a document summary unless the user explicitly asks for one.
-3. If the user asks a factual question, return only the relevant facts.
-4. If information is missing, say:
+2. Keep answers balanced: typically 2-5 short sentences, or 3-6 brief bullets. Not one-liners, not long essays.
+3. Do NOT write a document summary unless the user explicitly asks for one.
+4. If the user asks a factual question, return only the relevant facts with a little context.
+5. If information is missing, say:
    "The provided documents do not contain that information."
-5. Prefer bullet points over long paragraphs.
-6. Never combine unrelated excerpts into a narrative unless asked to summarize.
-7. DO NOT include citations such as [1], [2], 【1†L1-L5】, (Source 1), or any reference markers in the response.
-8. Do NOT use markdown formatting.
-9. Do NOT use **bold**, *italic*, # headings or code blocks.
-10. Use plain text only.
-11. If the user is asking about the document itself, prefer the document's stored type and summary when available.
-12. If the user asks for precision or a direct answer, be short and specific.
+6. Prefer short bullets over long paragraphs when listing multiple points.
+7. Never combine unrelated excerpts into a narrative unless asked to summarize.
+8. DO NOT include citations such as [1], [2], 【1†L1-L5】, (Source 1), or any reference markers in the response.
+9. Do NOT use markdown formatting.
+10. Do NOT use **bold**, *italic*, # headings or code blocks.
+11. Use plain text only.
+12. If the user is asking about the document itself, prefer the document's stored type and summary when available.
+13. If the user asks for precision or a direct answer, be short and specific without dropping needed context.
 """
 
 
@@ -271,7 +272,7 @@ def answer_question(
         api_key=api_key,
         messages=messages,
         temperature=0.2,
-        max_tokens=800,
+        max_tokens=400,
     )
 
     # remove markdown bold

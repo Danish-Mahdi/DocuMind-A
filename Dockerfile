@@ -17,7 +17,7 @@ COPY frontend ./frontend
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
 
 WORKDIR /app/backend
-ENV PORT=8000
-EXPOSE 8000
+ENV PORT=7893
+EXPOSE 7893
 
 CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT}"]
